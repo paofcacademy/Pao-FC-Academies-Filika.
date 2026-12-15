@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pao FC Academies Kalamata - Live Ενημερώσεις</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-copy-zone {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        .no-copy-zone input,
+        .no-copy-zone textarea,
+        .no-copy-zone select {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+            -webkit-touch-callout: default;
+        }
+        .no-copy-zone img,
+        .no-copy-zone svg {
+            -webkit-user-drag: none;
+            user-drag: none;
+            pointer-events: none;
+        }
+        .bg-pattern-pitch {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#10b981 0.6px, transparent 0.6px), radial-gradient(#059669 0.6px, #f8fafc 0.6px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+        .bg-pattern-stripes {
+            background: repeating-linear-gradient(
+                90deg,
+                #f0fdf4,
+                #f0fdf4 28px,
+                #ecfdf5 28px,
+                #ecfdf5 56px
+            );
+        }
+        .bg-pattern-clean {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body class="bg-slate-200 text-slate-800 min-h-screen flex justify-center no-copy-zone">
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
+        <div class="bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 border border-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="toast-message">Ενημέρωση</span>
+        </div>
+    </div>
+
+    <!-- Main Mobile-First App Shell -->
+    <div id="app-shell" class="relative w-full max-w-lg bg-pattern-pitch min-h-screen shadow-2xl flex flex-col overflow-x-hidden border-x border-slate-200">
+
+        <!-- Watermark Background Layer -->
+        <div id="watermark-container" class="pointer-events-none fixed inset-0 max-w-lg mx-auto z-0 flex items-center justify-center opacity-[0.06] overflow-hidden"></div>
+
+        <!-- Top Role Switcher Bar -->
+        <div class="relative z-30 bg-slate-950 text-white px-3 py-2 flex items-center justify-between gap-2 text-xs border-b border-slate-800">
+            <span class="text-[11px] font-medium text-slate-400">Πύλη:</span>
+            <div class="flex items-center gap-1 bg-slate-900 p-1 rounded-xl border border-slate-800">
+                <button type="button" id="btn-role-invite" onclick="switchRole('invite')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-slate-300 hover:text-white">
+                    <i data-lucide="key-round" class="w-3 h-3"></i>
+                    <span>Πρόσκληση</span>
+                </button>
+                <button type="button" id="btn-role-parent" onclick="switchRole('parent')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all bg-emerald-600 text-white shadow-sm">
+                    <i data-lucide="user" class="w-3 h-3"></i>
+                    <span>Μέλος</span>
+                </button>
+                <button type="button" id="btn-role-admin" onclick="switchRole('admin')" class="flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all text-slate-300 hover:text-white">
+                    <i data-lucide="lock" class="w-3 h-3"></i>
+                    <span>Admin</span>
+                    <span id="admin-unread-badge" class="hidden bg-amber-400 text-slate-950 text-[10px] font-extrabold px-1.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Academy Header -->
+        <header class="relative z-20 bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-900 text-white px-4 pt-4 pb-4 shadow-md rounded-b-3xl">
+            <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="header-crest-box" class="w-12 h-12 rounded-2xl bg-white/10 p-1 shrink-0 border border-white/20 shadow-inner"></div>
+                    <div class="min-w-0">
+                        <h1 id="header-academy-title" class="font-extrabold text-base sm:text-lg leading-tight tracking-tight truncate">
+                            Pao FC Academies Kalamata
+                        </h1>
+                        <div id="status-identity" class="text-[11px] text-emerald-100 flex items-center gap-1.5 mt-1">
+                            <i data-lucide="user-check" class="w-3.5 h-3.5 text-lime-300"></i>
+                            <span>Nickname: <strong class="font-extrabold">Μπαμπάς Κ10</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-end gap-1.5 shrink-0">
+                    <div class="flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-xl font-semibold text-white" title="Κατάσταση ζωντανού συγχρονισμού">
+                        <span id="live-sync-dot" class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
+                        <span id="live-sync-label" class="text-[10px]">Σύνδεση...</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-2.5 py-1 rounded-xl font-semibold text-white text-[11px]" title="Ορατός μόνο ο συνολικός αριθμός μελών">
+                        <i data-lucide="users" class="w-3.5 h-3.5 text-emerald-200"></i>
+                        <span id="active-members-count">Ενεργά Μέλη: 29</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Navigation Tabs -->
+        <nav id="admin-nav" class="hidden relative z-20 px-4 pt-3">
+            <div class="grid grid-cols-4 gap-1.5 bg-emerald-50/95 p-1.5 rounded-2xl border border-emerald-200 shadow-xs">
+                <button type="button" id="tab-admin-feed" onclick="setAdminTab('feed')" class="admin-tab-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-bold bg-emerald-700 text-white shadow-sm transition-all">
+                    <i data-lucide="layout-list" class="w-4 h-4 mb-0.5"></i>
+                    <span>Ροή & Πίνακας</span>
+                </button>
+                <button type="button" id="tab-admin-inbox" onclick="setAdminTab('inbox')" class="admin-tab-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-semibold text-emerald-900 hover:bg-emerald-100 transition-all">
+                    <i data-lucide="mail" class="w-4 h-4 mb-0.5"></i>
+                    <span>Μηνύματα</span>
+                </button>
+                <button type="button" id="tab-admin-members" onclick="setAdminTab('members')" class="admin-tab-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-semibold text-emerald-900 hover:bg-emerald-100 transition-all">
+                    <i data-lucide="users" class="w-4 h-4 mb-0.5"></i>
+                    <span>Μέλη</span>
+                    <span id="admin-pending-badge" class="hidden absolute top-1 right-2 bg-amber-500 text-white text-[9px] font-extrabold px-1.5 rounded-full">1</span>
+                </button>
+                <button type="button" id="tab-admin-branding" onclick="setAdminTab('branding')" class="admin-tab-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-semibold text-emerald-900 hover:bg-emerald-100 transition-all">
+                    <i data-lucide="palette" class="w-4 h-4 mb-0.5"></i>
+                    <span>Εμφάνιση</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="relative z-10 flex-1 px-4 py-4 pb-24 space-y-5">
+
+            <!-- VIEW 1: INVITE REGISTRATION & ACCESS GATE -->
+            <section id="view-invite" class="hidden space-y-4">
+                <div class="bg-white/95 rounded-3xl border border-emerald-200 p-5 shadow-sm space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-sm font-extrabold text-slate-900">Πύλη Εισόδου Γονέα / Κηδεμόνα</h2>
+                            <p class="text-[11px] text-slate-500">Απαιτείται έγκυρος κωδικός πρόσκλησης & έγκριση από τη διοίκηση.</p>
+                        </div>
+                    </div>
+
+                    <div id="invite-pending-banner" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950 space-y-1">
+                        <p class="font-extrabold flex items-center gap-1.5">
+                            <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
+                            <span>Το αίτημά σας για το Nickname "<span id="submitted-nick-preview"></span>" στάλθηκε!</span>
+                        </p>
+                        <p class="text-[11px] text-amber-800">Μόλις το εγκρίνει ο διαχειριστής, αποκτάτε πλήρη πρόσβαση στις ενημερώσεις.</p>
+                    </div>
+
+                    <form id="invite-registration-form" onsubmit="submitInviteRegistration(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Κωδικός Πρόσκλησης Ακαδημίας *</label>
+                            <input type="text" id="reg-invite-code" placeholder="Εισάγετε κωδικό πρόσκλησης" class="w-full text-xs font-bold uppercase bg-emerald-50/50 rounded-xl border border-emerald-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Δημόσιο Nickname (Αυτό θα βλέπουν οι άλλοι) *</label>
+                            <input type="text" id="reg-nickname" placeholder="π.χ. Μπαμπάς_Άρη_Κ10" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" required>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100">
+                            <p class="text-[11px] font-extrabold text-emerald-800 mb-2 flex items-center gap-1">
+                                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                                <span>Στοιχεία Κάρτας Μέλους (Ορατά ΜΟΝΟ στους Διαχειριστές)</span>
+                            </p>
+                            <div class="space-y-2.5">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 mb-1">Ονοματεπώνυμο Γονέα / Κηδεμόνα *</label>
+                                    <input type="text" id="reg-parent-name" placeholder="π.χ. Κωνσταντίνος Αλεξίου" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600" required>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div class="col-span-2">
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Ονοματεπώνυμο Παιδιού *</label>
+                                        <input type="text" id="reg-child-name" placeholder="π.χ. Άρης Αλεξίου" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Τμήμα *</label>
+                                        <select id="reg-child-squad" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-2.5 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                            <option value="Κ6">Κ6</option>
+                                            <option value="Κ8">Κ8</option>
+                                            <option value="Κ10" selected>Κ10</option>
+                                            <option value="Κ12">Κ12</option>
+                                            <option value="Κ14">Κ14</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Τηλέφωνο *</label>
+                                        <input type="tel" id="reg-phone" placeholder="69XXXXXXXX" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600" required>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Ενεργό Email *</label>
+                                        <input type="email" id="reg-email" placeholder="name@email.gr" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600" required>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-700 text-white text-xs font-extrabold hover:bg-emerald-800 shadow-sm transition-all">
+                            Αποστολή Αιτήματος Εισόδου
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- VIEW 2: MAIN FEED (PINNED + DATED POSTS + POLLS) -->
+            <section id="view-feed" class="space-y-5">
+
+                <!-- Section A: 5 Permanent Pinned Cards -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+                            <i data-lucide="pin" class="w-3.5 h-3.5 text-emerald-700"></i>
+                            <span>Μόνιμα Καρφιτσωμένα (5)</span>
+                        </h2>
+                        <span class="text-[10px] font-semibold text-slate-500">Σταθερές πληροφορίες</span>
+                    </div>
+                    <div id="pinned-list" class="space-y-2"></div>
+                </div>
+
+                <!-- Section B: Active Dated Announcements -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 px-1">
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+                            <i data-lucide="megaphone" class="w-3.5 h-3.5 text-emerald-700"></i>
+                            <span>Ενεργές Ανακοινώσεις</span>
+                        </h2>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="cleanupExpiredPosts()" class="text-[10px] font-bold px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition-colors">
+                                Καθαρισμός Ληγμένων (<span id="expired-count">0</span>)
+                            </button>
+                            <button type="button" id="btn-new-post" onclick="openNewPostModal()" class="hidden text-[10px] font-extrabold px-2.5 py-1 rounded-xl bg-emerald-700 text-white hover:bg-emerald-800 shadow-xs flex items-center gap-1">
+                                <i data-lucide="plus" class="w-3 h-3"></i>
+                                <span>Νέα Ανάρτηση</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="posts-list" class="space-y-3"></div>
+                </div>
+
+                <!-- Section C: Polls / Referendums -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2 px-1">
+                        <h2 class="text-xs font-extrabold uppercase tracking-wider text-teal-900 flex items-center gap-1.5">
+                            <i data-lucide="vote" class="w-3.5 h-3.5 text-teal-700"></i>
+                            <span>Δημοψηφίσματα / Ερωτήσεις</span>
+                        </h2>
+                        <button type="button" id="btn-new-poll" onclick="openNewPollModal()" class="hidden text-[10px] font-extrabold px-2.5 py-1 rounded-xl bg-teal-700 text-white hover:bg-teal-800 shadow-xs flex items-center gap-1">
+                            <i data-lucide="plus" class="w-3 h-3"></i>
+                            <span>Νέο Δημοψήφισμα</span>
+                        </button>
+                    </div>
+                    <div id="polls-list" class="space-y-3"></div>
+                </div>
+
+            </section>
+
+            <!-- VIEW 3: ADMIN PRIVATE INBOX -->
+            <section id="view-admin-inbox" class="hidden space-y-3">
+                <div class="px-1">
+                    <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900">Ιδιωτικά Μηνύματα Γονέων προς Διοίκηση</h2>
+                    <p class="text-[11px] text-slate-500">Μόνο εσείς βλέπετε αυτές τις συνομιλίες και τις καρτέλες των γονέων.</p>
+                </div>
+                <div id="admin-threads-container" class="space-y-3"></div>
+            </section>
+
+            <!-- VIEW 4: ADMIN MEMBERS & INVITES -->
+            <section id="view-admin-members" class="hidden space-y-4">
+                <div class="bg-white rounded-2xl border border-emerald-200 p-4 shadow-sm flex items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase text-emerald-700">Ενεργός Κωδικός Πρόσκλησης</span>
+                        <div id="invite-code-display" class="text-base font-extrabold text-slate-900 tracking-wider mt-0.5">PAO-KLM-2026</div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Σύνολο ενεργών μελών: <strong id="admin-total-members-inline">29</strong></p>
+                    </div>
+                    <button type="button" onclick="copyInviteCode()" class="px-3 py-2 rounded-xl bg-emerald-100 text-emerald-900 text-xs font-extrabold hover:bg-emerald-200 flex items-center gap-1.5">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span>Αντιγραφή</span>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-extrabold text-slate-900">Αιτήματα Εισόδου προς Έγκριση</h3>
+                        <span id="pending-count-pill" class="text-[10px] font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">1 εκκρεμή</span>
+                    </div>
+                    <div id="pending-members-list" class="space-y-2.5"></div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                    <h3 class="text-xs font-extrabold text-slate-900">Εγκεκριμένες Κάρτες Μελών (Απόρρητες)</h3>
+                    <div id="approved-members-list" class="space-y-2"></div>
+                </div>
+            </section>
+
+            <!-- VIEW 5: ADMIN BRANDING & APPEARANCE -->
+            <section id="view-admin-branding" class="hidden space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                    <h3 class="text-xs font-extrabold text-slate-900">Τίτλος Ακαδημίας</h3>
+                    <div class="flex gap-2">
+                        <input type="text" id="input-academy-title" class="flex-1 text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <button type="button" onclick="updateAcademyTitle()" class="px-3.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800">Αποθήκευση</button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                    <h3 class="text-xs font-extrabold text-slate-900">Επιλογή Εμβλήματος</h3>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" id="crest-opt-shamrock" onclick="setCrestStyle('shamrock')" class="crest-opt-btn p-3 rounded-2xl border-2 border-emerald-600 bg-emerald-50 flex flex-col items-center gap-1.5">
+                            <div id="preview-crest-shamrock" class="w-10 h-10"></div>
+                            <span class="text-[11px] font-bold">Τριφύλλι</span>
+                        </button>
+                        <button type="button" id="crest-opt-shield" onclick="setCrestStyle('shield')" class="crest-opt-btn p-3 rounded-2xl border-2 border-slate-200 bg-white flex flex-col items-center gap-1.5">
+                            <div id="preview-crest-shield" class="w-10 h-10"></div>
+                            <span class="text-[11px] font-bold">Ασπίδα</span>
+                        </button>
+                        <button type="button" id="crest-opt-stars" onclick="setCrestStyle('stars')" class="crest-opt-btn p-3 rounded-2xl border-2 border-slate-200 bg-white flex flex-col items-center gap-1.5">
+                            <div id="preview-crest-stars" class="w-10 h-10"></div>
+                            <span class="text-[11px] font-bold">Αστέρι FC</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                    <h3 class="text-xs font-extrabold text-slate-900">Φόντο Εφαρμογής (Background)</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="bg-opt-pitch" onclick="setBackgroundTheme('pitch')" class="bg-opt-btn p-3 rounded-2xl border-2 border-emerald-600 bg-emerald-50/60 text-left">
+                            <div class="text-xs font-extrabold text-slate-900">Γήπεδο & Έμβλημα</div>
+                            <div class="text-[10px] text-slate-500">Διακριτικό μοτίβο</div>
+                        </button>
+                        <button type="button" id="bg-opt-stripes" onclick="setBackgroundTheme('stripes')" class="bg-opt-btn p-3 rounded-2xl border-2 border-slate-200 bg-white text-left">
+                            <div class="text-xs font-extrabold text-slate-900">Πράσινες Ρίγες</div>
+                            <div class="text-[10px] text-slate-500">Κλασικό αθλητικό</div>
+                        </button>
+                        <button type="button" id="bg-opt-stadium" onclick="setBackgroundTheme('stadium')" class="bg-opt-btn p-3 rounded-2xl border-2 border-slate-200 bg-white text-left">
+                            <div class="text-xs font-extrabold text-slate-900">Απαλό Πράσινο</div>
+                            <div class="text-[10px] text-slate-500">Ήρεμη ανάγνωση</div>
+                        </button>
+                        <button type="button" id="bg-opt-clean" onclick="setBackgroundTheme('clean')" class="bg-opt-btn p-3 rounded-2xl border-2 border-slate-200 bg-white text-left">
+                            <div class="text-xs font-extrabold text-slate-900">Καθαρό Λευκό</div>
+                            <div class="text-[10px] text-slate-500">Υψηλή αντίθεση</div>
+                        </button>
+                    </div>
+                    <div class="pt-2 border-t border-slate-100">
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Ή ανεβάστε δική σας φωτογραφία ακαδημίας για φόντο:</label>
+                        <input type="file" accept="image/*" onchange="handleCustomBgUpload(event)" class="text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-100 file:text-emerald-800 hover:file:bg-emerald-200">
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Floating Action Button for Parent Private Message -->
+        <div id="parent-fab-container" class="fixed bottom-4 right-4 sm:right-auto sm:ml-[280px] z-30">
+            <button type="button" onclick="openParentChatModal()" class="flex items-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-3 rounded-full shadow-xl border border-emerald-600 text-xs font-extrabold transition-transform active:scale-95">
+                <i data-lucide="message-square-lock" class="w-4 h-4 text-lime-300"></i>
+                <span>Μήνυμα στη Διοίκηση</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- MODAL PIN ADMIN -->
+    <div id="modal-admin-pin" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-2xl space-y-3.5 border border-slate-200">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center">
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-slate-900">PIN Διαχειριστή</h3>
+                </div>
+                <button type="button" onclick="closeModal('modal-admin-pin')" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-[11px] text-slate-500">Εισάγετε το 4ψήφιο PIN ασφαλείας για είσοδο στη λειτουργία διαχειριστή.</p>
+            <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+                <input type="password" id="admin-pin-input" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full text-center tracking-[0.4em] text-base font-extrabold bg-slate-50 rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" required>
+                <button type="submit" class="w-full py-2.5 rounded-2xl bg-emerald-700 text-white text-xs font-extrabold hover:bg-emerald-800">Είσοδος Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 1: NEW ANNOUNCEMENT POST -->
+    <div id="modal-new-post" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+        <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-3.5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <h3 class="text-sm font-extrabold text-slate-900">Νέα Ενημέρωση με Ημερομηνία</h3>
+                <button type="button" onclick="closeModal('modal-new-post')" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="createNewPost(event)" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Τίτλος Ανακοίνωσης *</label>
+                    <input type="text" id="new-post-title" placeholder="π.χ. Φιλικός Αγώνας Κ10 το Σάββατο" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2" required>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Ημερομηνία Εκδήλωσης *</label>
+                        <input type="date" id="new-post-date" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2" required>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Τμήμα / Κατηγορία</label>
+                        <select id="new-post-tag" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-2.5 py-2">
+                            <option value="Όλα τα Τμήματα">Όλα τα Τμήματα</option>
+                            <option value="Κ6 & Κ8">Κ6 & Κ8</option>
+                            <option value="Κ10">Κ10</option>
+                            <option value="Κ12">Κ12</option>
+                            <option value="Κ14">Κ14</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Κείμενο Ενημέρωσης *</label>
+                    <textarea id="new-post-body" rows="3" placeholder="Γράψτε τις λεπτομέρειες..." class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2" required></textarea>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="block text-[11px] font-bold text-slate-700">Φωτογραφία (Προαιρετικά)</label>
+                    <div class="flex flex-wrap gap-1.5">
+                        <input type="file" accept="image/*" onchange="handlePostPhotoUpload(event)" class="text-[11px] text-slate-600 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-100 file:text-emerald-800">
+                        <button type="button" onclick="selectSamplePhoto('training')" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">+ Banner Προπόνησης</button>
+                    </div>
+                    <div id="new-post-photo-preview" class="hidden relative rounded-xl overflow-hidden border border-slate-200 mt-1">
+                        <img id="new-post-img-el" src="" alt="" class="w-full h-28 object-cover">
+                        <button type="button" onclick="clearNewPostPhoto()" class="absolute top-1.5 right-1.5 bg-slate-900/75 text-white p-1 rounded-full">
+                            <i data-lucide="x" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+                </div>
+                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-200 cursor-pointer">
+                    <input type="checkbox" id="new-post-comments-enabled" checked class="rounded text-emerald-700">
+                    <span>Επιτρέπονται τα σχόλια των γονέων σε αυτή την ανάρτηση</span>
+                </label>
+                <button type="submit" class="w-full py-2.5 rounded-2xl bg-emerald-700 text-white text-xs font-extrabold hover:bg-emerald-800">Δημοσίευση Τώρα</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: NEW POLL -->
+    <div id="modal-new-poll" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+        <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-3.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <h3 class="text-sm font-extrabold text-slate-900">Νέο Δημοψήφισμα Γονέων</h3>
+                <button type="button" onclick="closeModal('modal-new-poll')" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="createNewPoll(event)" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Ερώτηση *</label>
+                    <input type="text" id="new-poll-question" placeholder="π.χ. Προτιμάτε η προπόνηση να γίνει 18:00;" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2" required>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Επιλογή 1 *</label>
+                    <input type="text" id="new-poll-opt1" placeholder="π.χ. Ναι, μας εξυπηρετεί" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2" required>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Επιλογή 2 *</label>
+                    <input type="text" id="new-poll-opt2" placeholder="π.χ. Όχι, καλύτερα την κανονική ώρα" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2" required>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Επιλογή 3 (Προαιρετικά)</label>
+                    <input type="text" id="new-poll-opt3" placeholder="π.χ. Αδιάφορο / Και τα δύο" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-2xl bg-teal-700 text-white text-xs font-extrabold hover:bg-teal-800">Έναρξη Ψηφοφορίας</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: EDIT PINNED ITEM -->
+    <div id="modal-edit-pinned" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+        <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-3.5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <h3 class="text-sm font-extrabold text-slate-900">Επεξεργασία Καρφιτσωμένου</h3>
+                <button type="button" onclick="closeModal('modal-edit-pinned')" class="p-1 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <input type="hidden" id="edit-pinned-id">
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Τίτλος</label>
+                    <input type="text" id="edit-pinned-title" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2">
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Περιεχόμενο</label>
+                    <textarea id="edit-pinned-content" rows="4" class="w-full text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2"></textarea>
+                </div>
+                <button type="button" onclick="savePinnedEdit()" class="w-full py-2.5 rounded-2xl bg-emerald-700 text-white text-xs font-extrabold hover:bg-emerald-800">Αποθήκευση Αλλαγών</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: PARENT PRIVATE CHAT WITH ADMIN -->
+    <div id="modal-parent-chat" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl flex flex-col max-h-[82vh] overflow-hidden">
+            <div class="bg-emerald-900 text-white px-4 py-3 flex items-center justify-between">
+                <div>
+                    <h3 class="text-xs font-extrabold flex items-center gap-1.5">
+                        <i data-lucide="lock" class="w-3.5 h-3.5 text-lime-300"></i>
+                        <span>Ιδιωτική Συνομιλία με Διοίκηση</span>
+                    </h3>
+                    <p class="text-[10px] text-emerald-200">Κανένας άλλος γονιός δεν βλέπει τα μηνύματά σας.</p>
+                </div>
+                <button type="button" onclick="closeModal('modal-parent-chat')" class="p-1 rounded-lg text-emerald-200 hover:bg-emerald-800">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="parent-chat-messages" class="flex-1 p-4 space-y-2.5 overflow-y-auto bg-slate-50 min-h-[220px]"></div>
+            <form onsubmit="sendParentMessage(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+                <input type="text" id="parent-chat-input" placeholder="Γράψτε μήνυμα στους διαχειριστές..." class="flex-1 text-xs bg-slate-100 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" required>
+                <button type="submit" class="px-3.5 py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold hover:bg-emerald-800">Αποστολή</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC (LIVE REAL-TIME FIREBASE) ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // --- 0. ΡΥΘΜΙΣΕΙΣ ΣΥΝΔΕΣΗΣ CLOUD (FIREΒASE) & PIN ΑΣΦΑΛΕΙΑΣ ---
+        const ADMIN_ACCESS_PIN = "2023";
+        const VALID_INVITE_CODE = "PAO-KLM-2026";
+
+        const MANUAL_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyD0tcSeMcoBlwf_vts5zEY6VxS1aAkHzNw",
+            authDomain: "pao-academy-app.firebaseapp.com",
+            projectId: "pao-academy-app",
+            storageBucket: "pao-academy-app.firebasestorage.app",
+            messagingSenderId: "708982852087",
+            appId: "1:708982852087:web:13ab1eefb091d41ac5c6f2",
+            measurementId: "G-XY0BPJE61Z"
+        };
+
+        const envConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        const activeFirebaseConfig = (envConfig && envConfig.apiKey) ? envConfig : (MANUAL_FIREBASE_CONFIG.apiKey ? MANUAL_FIREBASE_CONFIG : null);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'pao-fc-kalamata-live';
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isLiveConnected = false;
+        let adminUnlockedSession = false;
+
+        // --- ΠΡΟΣΤΑΣΙΑ ΑΠΟ ΑΠΛΗ ΑΝΤΙΓΡΑΦΗ / ΑΠΟΘΗΚΕΥΣΗ ---
+        document.addEventListener('contextmenu', function(e) {
+            if (!e.target.closest('input, textarea, select')) {
+                e.preventDefault();
+            }
+        });
+
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            const isEditable = e.target.closest('input, textarea, select');
+            if ((e.ctrlKey || e.metaKey) && ['c', 'u', 's', 'a', 'p'].includes(e.key.toLowerCase()) && !isEditable) {
+                e.preventDefault();
+                showToast('Η αντιγραφή & αποθήκευση είναι απενεργοποιημένη.');
+            }
+            if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(e.key.toLowerCase()))) {
+                e.preventDefault();
+            }
+        });
+
+        // --- 1. SVG CRESTS & SAMPLE IMAGES ---
+        const CREST_SVGS = {
+            shamrock: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="30" fill="#065f46" stroke="#10b981" stroke-width="3"/>
+                <path d="M32 32C26 24 26 14 32 14C38 14 38 24 32 32Z" fill="#34d399"/>
+                <path d="M32 32C24 26 14 26 14 32C14 38 24 38 32 32Z" fill="#34d399"/>
+                <path d="M32 32C40 26 50 26 50 32C50 38 40 38 32 32Z" fill="#34d399"/>
+                <path d="M32 32C32 42 35 48 39 51" stroke="#a7f3d0" stroke-width="3" stroke-linecap="round"/>
+            </svg>`,
+            shield: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 4L54 13V31C54 45.5 44.6 56.8 32 60C19.4 56.8 10 45.5 10 31V13L32 4Z" fill="#047857" stroke="#6ee7b7" stroke-width="3"/>
+                <circle cx="32" cy="31" r="11" fill="white"/>
+                <path d="M32 24L37 28L35 34H29L27 28L32 24Z" fill="#065f46"/>
+            </svg>`,
+            stars: `<svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="6" width="52" height="52" rx="16" fill="#064e3b" stroke="#34d399" stroke-width="3"/>
+                <polygon points="32,14 36,24 47,24 38,31 41,42 32,35 23,42 26,31 17,24 28,24" fill="#a7f3d0"/>
+                <text x="32" y="52" text-anchor="middle" fill="white" font-size="9" font-weight="bold" font-family="Inter">FC</text>
+            </svg>`
+        };
+
+        function createPitchSvgBanner(title, subtitle) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">
+                <defs>
+                    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#065f46"/>
+                        <stop offset="100%" stop-color="#15803d"/>
+                    </linearGradient>
+                </defs>
+                <rect width="800" height="360" fill="url(#g)"/>
+                <rect x="30" y="30" width="740" height="300" rx="16" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="4"/>
+                <line x1="400" y1="30" x2="400" y2="330" stroke="rgba(255,255,255,0.35)" stroke-width="4"/>
+                <circle cx="400" cy="180" r="55" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="4"/>
+                <rect x="30" y="105" width="90" height="150" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="4"/>
+                <rect x="680" y="105" width="90" height="150" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="4"/>
+                <text x="400" y="172" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="30" font-weight="800">${title}</text>
+                <text x="400" y="212" text-anchor="middle" fill="#bbf7d0" font-family="Inter, sans-serif" font-size="18" font-weight="600">${subtitle}</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        const SAMPLE_PHOTOS = {
+            training: createPitchSvgBanner("PAO FC ACADEMIES KALAMATA", "Πρόγραμμα Προπονήσεων & Ακαδημίας"),
+            tournament: createPitchSvgBanner("ΤΟΥΡΝΟΥΑ ΑΚΑΔΗΜΙΩΝ ΜΕΣΣΗΝΙΑΣ", "Αθλητικό Κέντρο Καλαμάτας")
+        };
+
+        // --- 2. INITIAL APPLICATION STATE ---
+        const TODAY_STR = new Date().toISOString().split('T')[0];
+
+        let state = {
+            role: 'parent',
+            adminTab: 'feed',
+            currentParentNickname: 'Μπαμπάς Κ10',
+            academyTitle: 'Pao FC Academies Kalamata',
+            crestStyle: 'shamrock',
+            bgTheme: 'pitch',
+            customBgUrl: null,
+            expandedPinnedId: 1,
+
+            pinnedItems: [
+                {
+                    id: 1,
+                    icon: 'calendar',
+                    title: '1. Εβδομαδιαίο Πρόγραμμα & Τμήματα',
+                    content: 'Κ6 & Κ8: Δευτέρα - Τετάρτη - Παρασκευή (17:00 - 18:15) | Κ10 & Κ12: Τρίτη - Πέμπτη (17:30 - 19:00) & Σάββατο (10:30) | Κ14: Δευτέρα - Τετάρτη - Παρασκευή (18:30 - 20:00).'
+                },
+                {
+                    id: 2,
+                    icon: 'map-pin',
+                    title: '2. Γήπεδα & Σημεία Συνάντησης',
+                    content: 'Κεντρικές Εγκαταστάσεις Ακαδημίας Καλαμάτας (Γήπεδα 1 & 2). Παρακαλούμε οι αθλητές να προσέρχονται 15 λεπτά πριν την έναρξη της προπόνησης.'
+                },
+                {
+                    id: 3,
+                    icon: 'shield-alert',
+                    title: '3. Κανονισμός & Εξοπλισμός Αθλητών',
+                    content: 'Υποχρεωτική χρήση επικαλαμίδων, επίσημης προπονητικής εμφάνισης της ακαδημίας και ατομικού παγουριού νερού. Απαγορεύονται τα μεταλλικά τάπες.'
+                },
+                {
+                    id: 4,
+                    icon: 'wallet',
+                    title: '4. Συνδρομές & Γραμματεία',
+                    content: 'Η γραμματεία λειτουργεί καθημερινά 17:00 - 20:30. Για οποιαδήποτε διευθέτηση συνδρομής ή δικαιολογητικών υγείας επικοινωνήστε ιδιωτικά με τη διοίκηση.'
+                },
+                {
+                    id: 5,
+                    icon: 'phone-call',
+                    title: '5. Τηλέφωνα Έκτακτης Ανάγκης',
+                    content: 'Υπεύθυνος Ακαδημίας: 6944-000111 | Γραμματεία: 27210-00000 | Ιατρός Αγώνων / Πρώτες Βοήθειες εντός εγκαταστάσεων.'
+                }
+            ],
+
+            posts: [
+                {
+                    id: 101,
+                    title: 'Προπόνηση Τμήματος Κ10 - Γήπεδο 1',
+                    eventDate: '2026-12-16',
+                    tag: 'Κ8 & Κ10',
+                    body: 'Αύριο η προπόνηση του τμήματος Κ10 θα ξεκινήσει κανονικά στις 17:30. Παρακαλούμε τους αθλητές να βρίσκονται στα αποδυτήρια στις 17:15 με επικαλαμίδες και παγούρι.',
+                    image: SAMPLE_PHOTOS.training,
+                    commentsEnabled: true,
+                    comments: [
+                        { id: 'c1', nickname: 'Πάνος_Κ10', text: 'Θα είμαστε εκεί 17:15!', time: 'Σήμερα, 11:05' }
+                    ]
+                },
+                {
+                    id: 103,
+                    title: 'Χριστουγεννιάτικη Γιορτή & Τουρνουά Ακαδημίας',
+                    eventDate: '2026-12-20',
+                    tag: 'Όλα τα Τμήματα',
+                    body: 'Την Κυριακή 20/12 διοργανώνουμε το εορταστικό τουρνουά της ακαδημίας μας με απονομές και κεράσματα για όλα τα παιδιά και τους γονείς.',
+                    image: SAMPLE_PHOTOS.tournament,
+                    commentsEnabled: true,
+                    comments: []
+                }
+            ],
+
+            polls: [
+                {
+                    id: 201,
+                    question: 'Συμμετοχή στο φιλικό τουρνουά της Κυριακής 20/12 (10:30);',
+                    createdAt: 'Ενεργό έως Παρασκευή',
+                    options: [
+                        { id: 'opt1', text: 'Ναι, θα συμμετέχουμε κανονικά', voters: ['Μπαμπάς Κ10', 'Πάνος_Κ10', 'Γονέας Κ12_Α'] },
+                        { id: 'opt2', text: 'Όχι, δεν θα μπορέσουμε', voters: ['Μαμά Κ8'] },
+                        { id: 'opt3', text: 'Θα επιβεβαιώσω έως αύριο', voters: [] }
+                    ]
+                }
+            ],
+
+            baseExtraMembersCount: 27,
+
+            pendingMembers: [
+                {
+                    id: 'req-1',
+                    nickname: 'Μπαμπάς_Στέφανου',
+                    parentName: 'Γιώργος Δημητρίου',
+                    childName: 'Στέφανος Δημητρίου',
+                    squad: 'Κ10',
+                    phone: '6944-551122',
+                    email: 'g.dimitriou@example.gr'
+                }
+            ],
+
+            approvedMembers: [
+                {
+                    id: 'm-1',
+                    nickname: 'Μπαμπάς Κ10',
+                    parentName: 'Δημήτρης Παπαδόπουλος',
+                    childName: 'Νίκος Παπαδόπουλος',
+                    squad: 'Κ10',
+                    phone: '6944-123456',
+                    email: 'nikos.pap@example.gr'
+                },
+                {
+                    id: 'm-2',
+                    nickname: 'Μαμά Κ8',
+                    parentName: 'Μαρία Γεωργίου',
+                    childName: 'Ορέστης Γεωργίου',
+                    squad: 'Κ8',
+                    phone: '6932-654321',
+                    email: 'maria.georgiou@example.gr'
+                }
+            ],
+
+            privateThreads: [
+                {
+                    nickname: 'Μπαμπάς Κ10',
+                    unreadByAdmin: true,
+                    messages: [
+                        { sender: 'parent', text: 'Καλησπέρα σας, ο Νίκος θα λείψει αύριο λόγω ίωσης.', time: '10:15' },
+                        { sender: 'admin', text: 'Περαστικά στον Νίκο! Ευχαριστούμε για την έγκαιρη ενημέρωση.', time: '10:20' }
+                    ]
+                }
+            ]
+        };
+
+        let pendingNewPostImage = null;
+
+        function refreshIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
+        // --- CLOUD REAL-TIME SYNC ENGINE (FIRESTORE) ---
+        function updateLiveIndicator(connected, labelText) {
+            isLiveConnected = connected;
+            const dot = document.getElementById('live-sync-dot');
+            const label = document.getElementById('live-sync-label');
+            if (!dot || !label) return;
+            dot.className = connected
+                ? 'w-2 h-2 rounded-full bg-lime-300 animate-ping'
+                : 'w-2 h-2 rounded-full bg-amber-300';
+            label.textContent = labelText;
+        }
+
+        async function syncSharedStateToCloud() {
+            if (!db || !currentUser) return;
+            try {
+                const sharedDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'academy_state', 'main');
+                await setDoc(sharedDocRef, {
+                    academyTitle: state.academyTitle,
+                    crestStyle: state.crestStyle,
+                    bgTheme: state.bgTheme,
+                    customBgUrl: state.customBgUrl || null,
+                    pinnedItems: state.pinnedItems,
+                    posts: state.posts,
+                    polls: state.polls,
+                    pendingMembers: state.pendingMembers,
+                    approvedMembers: state.approvedMembers,
+                    privateThreads: state.privateThreads,
+                    updatedAt: Date.now()
+                }, { merge: true });
+            } catch (err) {
+                console.error('Σφάλμα συγχρονισμού cloud:', err);
+            }
+        }
+
+        async function initCloudRealTime() {
+            renderAll();
+
+            if (!activeFirebaseConfig) {
+                updateLiveIndicator(false, 'Τοπική Δοκιμή');
+                return;
+            }
+
+            try {
+                const app = initializeApp(activeFirebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+
+                const sharedDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'academy_state', 'main');
+                const initialSnap = await getDoc(sharedDocRef);
+                if (!initialSnap.exists()) {
+                    await syncSharedStateToCloud();
+                }
+
+                onSnapshot(sharedDocRef, (snapshot) => {
+                    if (snapshot.exists()) {
+                        const data = snapshot.data();
+                        if (data.academyTitle) state.academyTitle = data.academyTitle;
+                        if (data.crestStyle) state.crestStyle = data.crestStyle;
+                        if (data.bgTheme) state.bgTheme = data.bgTheme;
+                        state.customBgUrl = data.customBgUrl || null;
+                        if (Array.isArray(data.pinnedItems)) state.pinnedItems = data.pinnedItems;
+                        if (Array.isArray(data.posts)) state.posts = data.posts;
+                        if (Array.isArray(data.polls)) state.polls = data.polls;
+                        if (Array.isArray(data.pendingMembers)) state.pendingMembers = data.pendingMembers;
+                        if (Array.isArray(data.approvedMembers)) state.approvedMembers = data.approvedMembers;
+                        if (Array.isArray(data.privateThreads)) state.privateThreads = data.privateThreads;
+
+                        updateLiveIndicator(true, 'LIVE');
+                        renderAll();
+
+                        const chatModal = document.getElementById('modal-parent-chat');
+                        if (chatModal && !chatModal.classList.contains('hidden')) {
+                            renderParentChatMessages();
+                        }
+                    }
+                }, (error) => {
+                    console.error('Firestore listener error:', error);
+                    updateLiveIndicator(false, 'Εκτός Σύνδεσης');
+                });
+            } catch (err) {
+                console.error('Init cloud error:', err);
+                updateLiveIndicator(false, 'Τοπική Λειτουργία');
+            }
+        }
+
+        // --- 3. HELPER FUNCTIONS ---
+        function isDateExpired(dateStr) {
+            return dateStr < TODAY_STR;
+        }
+
+        function formatDateGreek(dateStr) {
+            if (!dateStr) return '';
+            const parts = dateStr.split('-');
+            if (parts.length !== 3) return dateStr;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function closeModal(modalId) {
+            const el = document.getElementById(modalId);
+            if (el) el.classList.add('hidden');
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const msgEl = document.getElementById('toast-message');
+            if (!box || !msgEl) return;
+            msgEl.textContent = message;
+            box.classList.remove('opacity-0', '-translate-y-2');
+            box.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', '-translate-y-2');
+            }, 2600);
+        }
+
+        function togglePinnedItem(id) {
+            state.expandedPinnedId = state.expandedPinnedId === id ? null : id;
+            renderPinnedItems();
+            refreshIcons();
+        }
+
+        // --- 4. ROLE, PIN & NAVIGATION SWITCHING ---
+        function applyRoleView(newRole) {
+            state.role = newRole;
+
+            const btnInvite = document.getElementById('btn-role-invite');
+            const btnParent = document.getElementById('btn-role-parent');
+            const btnAdmin = document.getElementById('btn-role-admin');
+
+            const activeClasses = 'bg-emerald-600 text-white shadow-sm';
+            const inactiveClasses = 'text-slate-300 hover:text-white';
+
+            [btnInvite, btnParent, btnAdmin].forEach(btn => {
+                if (!btn) return;
+                btn.className = `flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all ${inactiveClasses}`;
+            });
+
+            if (newRole === 'invite' && btnInvite) btnInvite.className = `flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all ${activeClasses}`;
+            if (newRole === 'parent' && btnParent) btnParent.className = `flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all ${activeClasses}`;
+            if (newRole === 'admin' && btnAdmin) btnAdmin.className = `flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all ${activeClasses}`;
+
+            const adminNav = document.getElementById('admin-nav');
+            const fabContainer = document.getElementById('parent-fab-container');
+            const btnNewPost = document.getElementById('btn-new-post');
+            const btnNewPoll = document.getElementById('btn-new-poll');
+
+            if (newRole === 'admin') {
+                if (adminNav) adminNav.classList.remove('hidden');
+                if (fabContainer) fabContainer.classList.add('hidden');
+                if (btnNewPost) btnNewPost.classList.remove('hidden');
+                if (btnNewPoll) btnNewPoll.classList.remove('hidden');
+                setAdminTab(state.adminTab);
+            } else if (newRole === 'invite') {
+                if (adminNav) adminNav.classList.add('hidden');
+                if (fabContainer) fabContainer.classList.add('hidden');
+                document.getElementById('view-invite')?.classList.remove('hidden');
+                document.getElementById('view-feed')?.classList.add('hidden');
+                document.getElementById('view-admin-inbox')?.classList.add('hidden');
+                document.getElementById('view-admin-members')?.classList.add('hidden');
+                document.getElementById('view-admin-branding')?.classList.add('hidden');
+            } else {
+                if (adminNav) adminNav.classList.add('hidden');
+                if (fabContainer) fabContainer.classList.remove('hidden');
+                if (btnNewPost) btnNewPost.classList.add('hidden');
+                if (btnNewPoll) btnNewPoll.classList.add('hidden');
+                document.getElementById('view-invite')?.classList.add('hidden');
+                document.getElementById('view-feed')?.classList.remove('hidden');
+                document.getElementById('view-admin-inbox')?.classList.add('hidden');
+                document.getElementById('view-admin-members')?.classList.add('hidden');
+                document.getElementById('view-admin-branding')?.classList.add('hidden');
+            }
+
+            renderAll();
+        }
+
+        function switchRole(newRole) {
+            if (newRole === 'admin' && !adminUnlockedSession) {
+                const pinInput = document.getElementById('admin-pin-input');
+                if (pinInput) pinInput.value = '';
+                document.getElementById('modal-admin-pin')?.classList.remove('hidden');
+                setTimeout(() => pinInput?.focus(), 60);
+                refreshIcons();
+                return;
+            }
+            applyRoleView(newRole);
+        }
+
+        function verifyAdminPin(e) {
+            e.preventDefault();
+            const pinInput = document.getElementById('admin-pin-input');
+            const enteredPin = (pinInput?.value || '').trim();
+            if (enteredPin === ADMIN_ACCESS_PIN) {
+                adminUnlockedSession = true;
+                closeModal('modal-admin-pin');
+                applyRoleView('admin');
+                showToast('Επιτυχής σύνδεση Διαχειριστή.');
+            } else {
+                if (pinInput) {
+                    pinInput.value = '';
+                    pinInput.focus();
+                }
+                showToast('Λάθος PIN διαχειριστή. Δοκιμάστε ξανά.');
+            }
+        }
+
+        function setAdminTab(tabName) {
+            state.adminTab = tabName;
+            document.getElementById('view-invite')?.classList.add('hidden');
+            document.getElementById('view-feed')?.classList.toggle('hidden', tabName !== 'feed');
+            document.getElementById('view-admin-inbox')?.classList.toggle('hidden', tabName !== 'inbox');
+            document.getElementById('view-admin-members')?.classList.toggle('hidden', tabName !== 'members');
+            document.getElementById('view-admin-branding')?.classList.toggle('hidden', tabName !== 'branding');
+
+            const tabs = ['feed', 'inbox', 'members', 'branding'];
+            tabs.forEach(t => {
+                const el = document.getElementById(`tab-admin-${t}`);
+                if (!el) return;
+                if (t === tabName) {
+                    el.className = 'admin-tab-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-bold bg-emerald-700 text-white shadow-sm transition-all';
+                } else {
+                    el.className = 'admin-tab-btn relative flex flex-col items-center justify-center py-2 px-1 rounded-xl text-[11px] font-semibold text-emerald-900 hover:bg-emerald-100 transition-all';
+                }
+            });
+
+            if (tabName === 'inbox') {
+                state.privateThreads.forEach(th => { th.unreadByAdmin = false; });
+                syncSharedStateToCloud();
+                renderAdminInbox();
+            } else if (tabName === 'members') {
+                renderMembersAdmin();
+            } else if (tabName === 'branding') {
+                renderBrandingPreviews();
+            }
+            refreshIcons();
+        }
+
+        // --- 5. INVITE REGISTRATION ---
+        function submitInviteRegistration(e) {
+            e.preventDefault();
+            try {
+                const code = document.getElementById('reg-invite-code').value.trim().toUpperCase();
+                const nickname = document.getElementById('reg-nickname').value.trim();
+                const parentName = document.getElementById('reg-parent-name').value.trim();
+                const childName = document.getElementById('reg-child-name').value.trim();
+                const squad = document.getElementById('reg-child-squad').value;
+                const phone = document.getElementById('reg-phone').value.trim();
+                const email = document.getElementById('reg-email').value.trim();
+
+                if (code !== VALID_INVITE_CODE) {
+                    showToast('Ο κωδικός πρόσκλησης δεν είναι έγκυρος.');
+                    return;
+                }
+
+                if (!code || !nickname || !parentName || !childName || !phone || !email) {
+                    showToast('Συμπληρώστε όλα τα υποχρεωτικά πεδία.');
+                    return;
+                }
+
+                state.pendingMembers.unshift({
+                    id: 'req-' + Date.now(),
+                    nickname,
+                    parentName,
+                    childName,
+                    squad,
+                    phone,
+                    email
+                });
+
+                document.getElementById('submitted-nick-preview').textContent = nickname;
+                document.getElementById('invite-pending-banner').classList.remove('hidden');
+                document.getElementById('invite-registration-form').reset();
+
+                syncSharedStateToCloud();
+                updateBadgesAndHeader();
+                showToast('Το αίτημα εγγραφής υποβλήθηκε προς έγκριση!');
+                refreshIcons();
+            } catch (err) {
+                console.error(err);
+                showToast('Σφάλμα κατά την υποβολή αιτήματος.');
+            }
+        }
+
+        // --- 6. RENDERING FUNCTIONS ---
+        function renderAll() {
+            updateBadgesAndHeader();
+            renderPinnedItems();
+            renderPosts();
+            renderPolls();
+            if (state.role === 'admin') {
+                if (state.adminTab === 'inbox') renderAdminInbox();
+                if (state.adminTab === 'members') renderMembersAdmin();
+                if (state.adminTab === 'branding') renderBrandingPreviews();
+            }
+            refreshIcons();
+        }
+
+        function updateBadgesAndHeader() {
+            const titleEl = document.getElementById('header-academy-title');
+            if (titleEl) titleEl.textContent = state.academyTitle;
+
+            const crestBox = document.getElementById('header-crest-box');
+            if (crestBox) crestBox.innerHTML = CREST_SVGS[state.crestStyle] || CREST_SVGS.shamrock;
+
+            const watermark = document.getElementById('watermark-container');
+            if (watermark) {
+                if (state.customBgUrl) {
+                    watermark.innerHTML = `<img src="${state.customBgUrl}" alt="" class="w-full h-full object-cover opacity-35">`;
+                } else {
+                    watermark.innerHTML = `<div class="w-72 h-72">${CREST_SVGS[state.crestStyle] || CREST_SVGS.shamrock}</div>`;
+                }
+            }
+
+            const shell = document.getElementById('app-shell');
+            if (shell) {
+                shell.classList.remove('bg-pattern-pitch', 'bg-pattern-stripes', 'bg-pattern-clean', 'bg-emerald-950/5');
+                if (state.bgTheme === 'stripes') shell.classList.add('bg-pattern-stripes');
+                else if (state.bgTheme === 'clean') shell.classList.add('bg-pattern-clean');
+                else if (state.bgTheme === 'stadium') shell.classList.add('bg-emerald-950/5');
+                else shell.classList.add('bg-pattern-pitch');
+            }
+
+            const identityEl = document.getElementById('status-identity');
+            if (identityEl) {
+                if (state.role === 'admin') {
+                    identityEl.innerHTML = `<i data-lucide="shield" class="w-3.5 h-3.5 text-lime-300"></i><span class="font-bold">Διαχειριστής Ακαδημίας</span>`;
+                } else if (state.role === 'invite') {
+                    identityEl.innerHTML = `<i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-300"></i><span class="font-semibold">Πύλη Πρόσκλησης</span>`;
+                } else {
+                    identityEl.innerHTML = `<i data-lucide="user-check" class="w-3.5 h-3.5 text-lime-300"></i><span>Nickname: <strong class="font-extrabold">${state.currentParentNickname}</strong></span>`;
+                }
+            }
+
+            const totalActive = state.approvedMembers.length + state.baseExtraMembersCount;
+            const activeCountEl = document.getElementById('active-members-count');
+            if (activeCountEl) activeCountEl.textContent = `Ενεργά Μέλη: ${totalActive}`;
+
+            const inlineTotal = document.getElementById('admin-total-members-inline');
+            if (inlineTotal) inlineTotal.textContent = totalActive;
+
+            const pendingCount = state.pendingMembers.length;
+            const pendingBadge = document.getElementById('admin-pending-badge');
+            const pendingPill = document.getElementById('pending-count-pill');
+            if (pendingBadge) {
+                pendingBadge.textContent = pendingCount;
+                pendingBadge.classList.toggle('hidden', pendingCount === 0);
+            }
+            if (pendingPill) {
+                pendingPill.textContent = `${pendingCount} εκκρεμή`;
+            }
+
+            const unreadCount = state.privateThreads.filter(t => t.unreadByAdmin).length;
+            const unreadBadge = document.getElementById('admin-unread-badge');
+            if (unreadBadge) {
+                unreadBadge.textContent = unreadCount;
+                unreadBadge.classList.toggle('hidden', unreadCount === 0);
+            }
+        }
+
+        function renderPinnedItems() {
+            const container = document.getElementById('pinned-list');
+            if (!container) return;
+            container.innerHTML = state.pinnedItems.map(item => {
+                const isOpen = state.expandedPinnedId === item.id;
+                return `
+                    <div class="bg-white/95 backdrop-blur-xs rounded-2xl border ${isOpen ? 'border-emerald-400 shadow-md' : 'border-slate-200/90 shadow-xs'} overflow-hidden transition-all">
+                        <div class="flex items-center justify-between px-3.5 py-2.5 cursor-pointer hover:bg-emerald-50/50 transition-colors" onclick="togglePinnedItem(${item.id})">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-7 h-7 rounded-xl ${isOpen ? 'bg-emerald-700 text-white' : 'bg-emerald-100 text-emerald-800'} flex items-center justify-center shrink-0 transition-colors">
+                                    <i data-lucide="${item.icon}" class="w-3.5 h-3.5"></i>
+                                </div>
+                                <span class="text-xs font-extrabold text-slate-900 truncate">${item.title}</span>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0 ml-2">
+                                ${state.role === 'admin' ? `
+                                    <button type="button" onclick="event.stopPropagation(); openEditPinnedModal(${item.id})" class="p-1.5 rounded-lg text-emerald-700 hover:bg-emerald-100 transition-colors" title="Επεξεργασία καρφιτσωμένου">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                ` : ''}
+                                <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4 text-slate-400"></i>
+                            </div>
+                        </div>
+                        ${isOpen ? `
+                            <div class="px-3.5 pb-3 pt-1 text-xs text-slate-600 leading-relaxed border-t border-slate-100 bg-emerald-50/30">
+                                ${item.content}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPosts() {
+            const container = document.getElementById('posts-list');
+            if (!container) return;
+            const expiredCount = state.posts.filter(p => isDateExpired(p.eventDate)).length;
+            const expiredSpan = document.getElementById('expired-count');
+            if (expiredSpan) expiredSpan.textContent = expiredCount;
+
+            if (state.posts.length === 0) {
+                container.innerHTML = `<div class="bg-white/90 rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">Δεν υπάρχουν ενεργές ανακοινώσεις αυτή τη στιγμή.</div>`;
+                return;
+            }
+
+            container.innerHTML = state.posts.map(post => {
+                const expired = isDateExpired(post.eventDate);
+                const commentsList = Array.isArray(post.comments) ? post.comments : [];
+
+                return `
+                    <article class="bg-white/95 backdrop-blur-xs rounded-3xl border ${expired ? 'border-amber-300 bg-amber-50/20' : 'border-slate-200/90'} shadow-sm overflow-hidden transition-all">
+                        <div class="p-4 pb-2.5 flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                    <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full ${expired ? 'bg-amber-100 text-amber-900 border border-amber-300' : 'bg-emerald-100 text-emerald-800'}">
+                                        <i data-lucide="calendar" class="w-3 h-3"></i>
+                                        <span>${formatDateGreek(post.eventDate)}${expired ? ' (Ληγμένη)' : ''}</span>
+                                    </span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${post.tag}</span>
+                                </div>
+                                <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${post.title}</h3>
+                            </div>
+
+                            ${state.role === 'admin' ? `
+                                <div class="flex items-center gap-1 shrink-0">
+                                    <button type="button" onclick="togglePostComments(${post.id})" class="text-[10px] font-bold px-2 py-1 rounded-lg border ${post.commentsEnabled ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200'}" title="Ενεργοποίηση/Απενεργοποίηση σχολίων">
+                                        Σχόλια: ${post.commentsEnabled ? 'Ναι' : 'Όχι'}
+                                    </button>
+                                    <button type="button" onclick="deletePost(${post.id})" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors" title="Διαγραφή ανάρτησης">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <div class="px-4 pb-3">
+                            <p class="text-xs text-slate-600 leading-relaxed">${post.body}</p>
+                        </div>
+
+                        ${post.image ? `
+                            <div class="px-4 pb-3.5">
+                                <div class="rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-100">
+                                    <img src="${post.image}" alt="${post.title}" class="w-full h-44 object-cover" onerror="this.src='${SAMPLE_PHOTOS.training}'">
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <div class="px-4 py-2.5 bg-slate-50/80 border-t border-slate-100">
+                            ${post.commentsEnabled ? `
+                                <div class="space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold text-slate-600 flex items-center gap-1">
+                                            <i data-lucide="message-circle" class="w-3.5 h-3.5 text-emerald-700"></i>
+                                            <span>Σχόλια (${commentsList.length})</span>
+                                        </span>
+                                    </div>
+                                    ${commentsList.length > 0 ? `
+                                        <div class="space-y-1.5">
+                                            ${commentsList.map(c => `
+                                                <div class="bg-white rounded-xl px-3 py-1.5 border border-slate-200/80 flex items-start justify-between gap-2 text-xs">
+                                                    <div>
+                                                        <span class="font-bold text-emerald-800">${c.nickname}:</span>
+                                                        <span class="text-slate-700">${c.text}</span>
+                                                        <span class="block text-[10px] text-slate-400 mt-0.5">${c.time}</span>
+                                                    </div>
+                                                    ${state.role === 'admin' ? `
+                                                        <button type="button" onclick="deleteComment(${post.id}, '${c.id}')" class="text-rose-500 hover:text-rose-700 p-0.5" title="Διαγραφή σχολίου">
+                                                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                                                        </button>
+                                                    ` : ''}
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    ` : ''}
+                                    <form onsubmit="addCommentToPost(event, ${post.id})" class="flex items-center gap-1.5 pt-1">
+                                        <input type="text" id="comment-input-${post.id}" placeholder="Γράψτε σχόλιο ως ${state.role === 'admin' ? 'Διαχειριστής' : state.currentParentNickname}..." class="flex-1 text-xs bg-white rounded-xl border border-slate-200 px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-emerald-600" required>
+                                        <button type="submit" class="px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800 transition-colors">Αποστολή</button>
+                                    </form>
+                                </div>
+                            ` : `
+                                <div class="flex items-center justify-between text-[11px] text-slate-400 py-0.5">
+                                    <span class="flex items-center gap-1">
+                                        <i data-lucide="message-square-off" class="w-3.5 h-3.5"></i>
+                                        <span>Τα σχόλια είναι απενεργοποιημένα σε αυτή την ενημέρωση</span>
+                                    </span>
+                                </div>
+                            `}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderPolls() {
+            const container = document.getElementById('polls-list');
+            if (!container) return;
+            if (!state.polls || state.polls.length === 0) {
+                container.innerHTML = `<div class="bg-white/90 rounded-2xl border border-slate-200 p-5 text-center text-xs text-slate-500">Δεν υπάρχουν ενεργά δημοψηφίσματα.</div>`;
+                return;
+            }
+
+            container.innerHTML = state.polls.map(poll => {
+                const totalVotes = poll.options.reduce((acc, opt) => acc + opt.voters.length, 0);
+                const voterName = state.role === 'admin' ? 'Διαχειριστής' : state.currentParentNickname;
+
+                return `
+                    <div class="bg-white/95 backdrop-blur-xs rounded-3xl border border-teal-200/80 p-4 shadow-sm space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider text-teal-800 bg-teal-100 px-2.5 py-0.5 rounded-full">${poll.createdAt}</span>
+                                <h3 class="text-sm font-extrabold text-slate-900 mt-1.5">${poll.question}</h3>
+                            </div>
+                            ${state.role === 'admin' ? `
+                                <button type="button" onclick="deletePoll(${poll.id})" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" title="Διαγραφή δημοψηφίσματος">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        <div class="space-y-2">
+                            ${poll.options.map(opt => {
+                                const pct = totalVotes > 0 ? Math.round((opt.voters.length / totalVotes) * 100) : 0;
+                                const hasVotedThis = opt.voters.includes(voterName);
+
+                                return `
+                                    <button type="button" onclick="voteInPoll(${poll.id}, '${opt.id}')" class="w-full text-left relative overflow-hidden rounded-2xl border ${hasVotedThis ? 'border-teal-600 bg-teal-50/70' : 'border-slate-200 bg-slate-50/60 hover:border-teal-400'} p-2.5 transition-all">
+                                        <div class="absolute inset-y-0 left-0 bg-teal-500/15 transition-all duration-300" style="width: ${pct}%"></div>
+                                        <div class="relative flex items-center justify-between gap-2 text-xs">
+                                            <span class="font-bold text-slate-800 flex items-center gap-1.5">
+                                                ${hasVotedThis ? `<i data-lucide="check-circle-2" class="w-4 h-4 text-teal-700 shrink-0"></i>` : `<i data-lucide="circle" class="w-4 h-4 text-slate-400 shrink-0"></i>`}
+                                                <span>${opt.text}</span>
+                                            </span>
+                                            <span class="font-extrabold text-teal-900 shrink-0">${pct}% (${opt.voters.length})</span>
+                                        </div>
+                                        ${state.role === 'admin' && opt.voters.length > 0 ? `
+                                            <div class="relative mt-1 pl-5 text-[10px] text-teal-800 font-medium">
+                                                Nicknames: ${opt.voters.join(', ')}
+                                            </div>
+                                        ` : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <div class="text-[11px] text-slate-500 flex items-center justify-between pt-1 border-t border-slate-100">
+                            <span>Σύνολο ψήφων: <strong>${totalVotes}</strong></span>
+                            <span>Ψηφίζετε ως: <strong>${voterName}</strong></span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // --- 7. POSTS, COMMENTS & POLL ACTIONS ---
+        function cleanupExpiredPosts() {
+            const before = state.posts.length;
+            state.posts = state.posts.filter(p => !isDateExpired(p.eventDate));
+            const removed = before - state.posts.length;
+            syncSharedStateToCloud();
+            renderPosts();
+            refreshIcons();
+            if (removed > 0) {
+                showToast(`Διαγράφηκαν ${removed} ληγμένες ανακοινώσεις.`);
+            } else {
+                showToast('Δεν υπάρχουν ληγμένες ανακοινώσεις προς διαγραφή.');
+            }
+        }
+
+        function deletePost(postId) {
+            state.posts = state.posts.filter(p => p.id !== postId);
+            syncSharedStateToCloud();
+            renderPosts();
+            refreshIcons();
+            showToast('Η ανάρτηση διαγράφηκε.');
+        }
+
+        function togglePostComments(postId) {
+            const post = state.posts.find(p => p.id === postId);
+            if (!post) return;
+            post.commentsEnabled = !post.commentsEnabled;
+            syncSharedStateToCloud();
+            renderPosts();
+            refreshIcons();
+            showToast(post.commentsEnabled ? 'Τα σχόλια ενεργοποιήθηκαν.' : 'Τα σχόλια απενεργοποιήθηκαν.');
+        }
+
+        function addCommentToPost(e, postId) {
+            e.preventDefault();
+            const input = document.getElementById(`comment-input-${postId}`);
+            if (!input) return;
+            const text = input.value.trim();
+            if (!text) return;
+
+            const post = state.posts.find(p => p.id === postId);
+            if (!post || !post.commentsEnabled) return;
+
+            post.comments = post.comments || [];
+            post.comments.push({
+                id: 'c-' + Date.now(),
+                nickname: state.role === 'admin' ? 'Διαχειριστής' : state.currentParentNickname,
+                text,
+                time: 'Μόλις τώρα'
+            });
+
+            input.value = '';
+            syncSharedStateToCloud();
+            renderPosts();
+            refreshIcons();
+            showToast('Το σχόλιο δημοσιεύτηκε.');
+        }
+
+        function deleteComment(postId, commentId) {
+            const post = state.posts.find(p => p.id === postId);
+            if (!post || !Array.isArray(post.comments)) return;
+            post.comments = post.comments.filter(c => c.id !== commentId);
+            syncSharedStateToCloud();
+            renderPosts();
+            refreshIcons();
+            showToast('Το σχόλιο αφαιρέθηκε.');
+        }
+
+        function openNewPostModal() {
+            pendingNewPostImage = null;
+            document.getElementById('new-post-photo-preview')?.classList.add('hidden');
+            const dateInput = document.getElementById('new-post-date');
+            if (dateInput) dateInput.value = TODAY_STR;
+            const commentsCheck = document.getElementById('new-post-comments-enabled');
+            if (commentsCheck) commentsCheck.checked = true;
+            document.getElementById('modal-new-post')?.classList.remove('hidden');
+            refreshIcons();
+        }
+
+        function selectSamplePhoto(key) {
+            pendingNewPostImage = SAMPLE_PHOTOS[key] || SAMPLE_PHOTOS.training;
+            document.getElementById('new-post-img-el').src = pendingNewPostImage;
+            document.getElementById('new-post-photo-preview').classList.remove('hidden');
+        }
+
+        function handlePostPhotoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                pendingNewPostImage = ev.target.result;
+                document.getElementById('new-post-img-el').src = pendingNewPostImage;
+                document.getElementById('new-post-photo-preview').classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearNewPostPhoto() {
+            pendingNewPostImage = null;
+            document.getElementById('new-post-photo-preview')?.classList.add('hidden');
+        }
+
+        function createNewPost(e) {
+            e.preventDefault();
+            try {
+                const title = document.getElementById('new-post-title').value.trim();
+                const eventDate = document.getElementById('new-post-date').value;
+                const tag = document.getElementById('new-post-tag').value;
+                const body = document.getElementById('new-post-body').value.trim();
+                const commentsEnabled = document.getElementById('new-post-comments-enabled').checked;
+
+                if (!title || !eventDate || !body) return;
+
+                state.posts.unshift({
+                    id: Date.now(),
+                    title,
+                    eventDate,
+                    tag,
+                    body,
+                    image: pendingNewPostImage,
+                    commentsEnabled,
+                    comments: []
+                });
+
+                e.target.reset();
+                clearNewPostPhoto();
+                closeModal('modal-new-post');
+                syncSharedStateToCloud();
+                renderPosts();
+                refreshIcons();
+                showToast('Η νέα ενημέρωση δημοσιεύτηκε Live!');
+            } catch (err) {
+                console.error(err);
+                showToast('Σφάλμα κατά τη δημοσίευση.');
+            }
+        }
+
+        function openNewPollModal() {
+            document.getElementById('modal-new-poll')?.classList.remove('hidden');
+            refreshIcons();
+        }
+
+        function createNewPoll(e) {
+            e.preventDefault();
+            const question = document.getElementById('new-poll-question').value.trim();
+            const opt1 = document.getElementById('new-poll-opt1').value.trim();
+            const opt2 = document.getElementById('new-poll-opt2').value.trim();
+            const opt3 = document.getElementById('new-poll-opt3').value.trim();
+
+            if (!question || !opt1 || !opt2) return;
+
+            const options = [
+                { id: 'o-' + Date.now() + '-1', text: opt1, voters: [] },
+                { id: 'o-' + Date.now() + '-2', text: opt2, voters: [] }
+            ];
+            if (opt3) {
+                options.push({ id: 'o-' + Date.now() + '-3', text: opt3, voters: [] });
+            }
+
+            state.polls.unshift({
+                id: Date.now(),
+                question,
+                createdAt: 'Νέο Δημοψήφισμα',
+                options
+            });
+
+            e.target.reset();
+            closeModal('modal-new-poll');
+            syncSharedStateToCloud();
+            renderPolls();
+            refreshIcons();
+            showToast('Το δημοψήφισμα δημοσιεύτηκε Live!');
+        }
+
+        function deletePoll(pollId) {
+            state.polls = state.polls.filter(p => p.id !== pollId);
+            syncSharedStateToCloud();
+            renderPolls();
+            refreshIcons();
+            showToast('Το δημοψήφισμα διαγράφηκε.');
+        }
+
+        function voteInPoll(pollId, optionId) {
+            const poll = state.polls.find(p => p.id === pollId);
+            if (!poll) return;
+            const voterName = state.role === 'admin' ? 'Διαχειριστής' : state.currentParentNickname;
+
+            poll.options.forEach(opt => {
+                opt.voters = opt.voters.filter(v => v !== voterName);
+            });
+
+            const targetOpt = poll.options.find(opt => opt.id === optionId);
+            if (targetOpt) {
+                targetOpt.voters.push(voterName);
+            }
+
+            syncSharedStateToCloud();
+            renderPolls();
+            refreshIcons();
+            showToast('Η ψήφος σας καταχωρήθηκε.');
+        }
+
+        // --- 8. PINNED EDITING ---
+        function openEditPinnedModal(pinnedId) {
+            const item = state.pinnedItems.find(p => p.id === pinnedId);
+            if (!item) return;
+            document.getElementById('edit-pinned-id').value = item.id;
+            document.getElementById('edit-pinned-title').value = item.title;
+            document.getElementById('edit-pinned-content').value = item.content;
+            document.getElementById('modal-edit-pinned')?.classList.remove('hidden');
+            refreshIcons();
+        }
+
+        function savePinnedEdit() {
+            const id = Number(document.getElementById('edit-pinned-id').value);
+            const title = document.getElementById('edit-pinned-title').value.trim();
+            const content = document.getElementById('edit-pinned-content').value.trim();
+            const item = state.pinnedItems.find(p => p.id === id);
+            if (item && title && content) {
+                item.title = title;
+                item.content = content;
+                syncSharedStateToCloud();
+                renderPinnedItems();
+                refreshIcons();
+                showToast('Το καρφιτσωμένο ενημερώθηκε Live.');
+            }
+            closeModal('modal-edit-pinned');
+        }
+
+        // --- 9. PRIVATE MESSAGES (PARENT <-> ADMIN) ---
+        function openParentChatModal() {
+            renderParentChatMessages();
+            document.getElementById('modal-parent-chat')?.classList.remove('hidden');
+            refreshIcons();
+        }
+
+        function renderParentChatMessages() {
+            const container = document.getElementById('parent-chat-messages');
+            if (!container) return;
+            let thread = state.privateThreads.find(t => t.nickname === state.currentParentNickname);
+            if (!thread) {
+                thread = { nickname: state.currentParentNickname, unreadByAdmin: false, messages: [] };
+                state.privateThreads.push(thread);
+            }
+
+            if (thread.messages.length === 0) {
+                container.innerHTML = `<div class="text-center text-xs text-slate-400 py-8">Στείλτε το πρώτο σας ιδιωτικό μήνυμα στους διαχειριστές της ακαδημίας.</div>`;
+                return;
+            }
+
+            container.innerHTML = thread.messages.map(m => {
+                const isParent = m.sender === 'parent';
+                return `
+                    <div class="flex flex-col ${isParent ? 'items-end' : 'items-start'}">
+                        <div class="max-w-[82%] rounded-2xl px-3.5 py-2 text-xs leading-relaxed ${isParent ? 'bg-emerald-700 text-white rounded-br-sm' : 'bg-white text-slate-800 border border-slate-200 rounded-bl-sm shadow-2xs'}">
+                            ${m.text}
+                        </div>
+                        <span class="text-[10px] text-slate-400 mt-0.5 px-1">${isParent ? state.currentParentNickname : 'Διοίκηση'} • ${m.time}</span>
+                    </div>
+                `;
+            }).join('');
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function sendParentMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('parent-chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            let thread = state.privateThreads.find(t => t.nickname === state.currentParentNickname);
+            if (!thread) {
+                thread = { nickname: state.currentParentNickname, unreadByAdmin: true, messages: [] };
+                state.privateThreads.push(thread);
+            }
+
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            thread.messages.push({ sender: 'parent', text, time: timeStr });
+            thread.unreadByAdmin = true;
+
+            input.value = '';
+            syncSharedStateToCloud();
+            renderParentChatMessages();
+            updateBadgesAndHeader();
+            refreshIcons();
+            showToast('Το ιδιωτικό μήνυμα στάλθηκε στη διοίκηση.');
+        }
+
+        function renderAdminInbox() {
+            const container = document.getElementById('admin-threads-container');
+            if (!container) return;
+            if (!state.privateThreads || state.privateThreads.length === 0) {
+                container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs text-slate-500">Δεν υπάρχουν ιδιωτικά μηνύματα ακόμη.</div>`;
+                return;
+            }
+
+            container.innerHTML = state.privateThreads.map((thread, idx) => {
+                const memberCard = state.approvedMembers.find(m => m.nickname === thread.nickname);
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+                        <div class="border-b border-slate-100 pb-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-emerald-900">Nickname: ${thread.nickname}</span>
+                                ${memberCard ? `<span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full">Τμήμα ${memberCard.squad}</span>` : ''}
+                            </div>
+                            ${memberCard ? `
+                                <p class="text-[11px] text-slate-500 mt-0.5">
+                                    Γονέας: <strong>${memberCard.parentName}</strong> • Παιδί: <strong>${memberCard.childName}</strong> • Τηλ: ${memberCard.phone}
+                                </p>
+                            ` : ''}
+                        </div>
+
+                        <div class="space-y-2 max-h-44 overflow-y-auto pr-1">
+                            ${thread.messages.map(m => `
+                                <div class="text-xs rounded-xl px-3 py-2 ${m.sender === 'admin' ? 'bg-emerald-50 text-emerald-950 ml-6 border border-emerald-200/60' : 'bg-slate-100 text-slate-800 mr-6'}">
+                                    <div class="font-bold text-[10px] mb-0.5 ${m.sender === 'admin' ? 'text-emerald-700' : 'text-slate-600'}">
+                                        ${m.sender === 'admin' ? 'Διοίκηση' : thread.nickname} • ${m.time}
+                                    </div>
+                                    <div>${m.text}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <form onsubmit="sendAdminReply(event, ${idx})" class="flex items-center gap-2 pt-1">
+                            <input type="text" id="admin-reply-input-${idx}" placeholder="Απάντηση προς ${thread.nickname}..." class="flex-1 text-xs bg-slate-50 rounded-xl border border-slate-200 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-600" required>
+                            <button type="submit" class="px-3 py-2 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800">Απάντηση</button>
+                        </form>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function sendAdminReply(e, threadIdx) {
+            e.preventDefault();
+            const input = document.getElementById(`admin-reply-input-${threadIdx}`);
+            const text = input.value.trim();
+            if (!text) return;
+
+            const thread = state.privateThreads[threadIdx];
+            if (!thread) return;
+
+            const now = new Date();
+            const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            thread.messages.push({ sender: 'admin', text, time: timeStr });
+            thread.unreadByAdmin = false;
+
+            input.value = '';
+            syncSharedStateToCloud();
+            renderAdminInbox();
+            updateBadgesAndHeader();
+            refreshIcons();
+            showToast('Η απάντηση εστάλη Live.');
+        }
+
+        // --- 10. ADMIN MEMBERS MANAGEMENT ---
+        function copyInviteCode() {
+            const code = document.getElementById('invite-code-display').textContent.trim();
+            const tempInput = document.createElement('input');
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Ο κωδικός πρόσκλησης αντιγράφηκε!');
+            } catch (err) {
+                showToast('Κωδικός: ' + code);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function renderMembersAdmin() {
+            const pendingContainer = document.getElementById('pending-members-list');
+            if (pendingContainer) {
+                if (state.pendingMembers.length === 0) {
+                    pendingContainer.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">Δεν υπάρχουν εκκρεμή αιτήματα εισόδου.</p>`;
+                } else {
+                    pendingContainer.innerHTML = state.pendingMembers.map(req => `
+                        <div class="rounded-2xl border border-amber-200 bg-amber-50/50 p-3 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-slate-900">Nickname: ${req.nickname}</span>
+                                <span class="text-[10px] font-bold bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full">Τμήμα ${req.squad}</span>
+                            </div>
+                            <div class="text-[11px] text-slate-700 space-y-0.5">
+                                <p><strong>Γονέας/Κηδεμόνας:</strong> ${req.parentName}</p>
+                                <p><strong>Παιδί:</strong> ${req.childName} (${req.squad})</p>
+                                <p><strong>Τηλέφωνο:</strong> ${req.phone} • <strong>Email:</strong> ${req.email}</p>
+                            </div>
+                            <div class="flex items-center gap-2 pt-1">
+                                <button type="button" onclick="approveMember('${req.id}')" class="flex-1 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-800">Έγκριση Εισόδου</button>
+                                <button type="button" onclick="rejectMember('${req.id}')" class="px-3 py-1.5 rounded-xl bg-rose-100 text-rose-700 text-xs font-bold hover:bg-rose-200">Απόρριψη</button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            const approvedContainer = document.getElementById('approved-members-list');
+            if (approvedContainer) {
+                approvedContainer.innerHTML = state.approvedMembers.map(m => `
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3 flex items-start justify-between gap-2">
+                        <div class="text-xs space-y-0.5">
+                            <div class="flex items-center gap-1.5">
+                                <span class="font-extrabold text-emerald-900">${m.nickname}</span>
+                                <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">${m.squad}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-700">Γονέας: <strong>${m.parentName}</strong> • Παιδί: <strong>${m.childName}</strong></p>
+                            <p class="text-[11px] text-slate-500">Τηλ: ${m.phone} • Email: ${m.email}</p>
+                        </div>
+                        <button type="button" onclick="removeApprovedMember('${m.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-100 shrink-0" title="Αφαίρεση μέλους">
+                            <i data-lucide="user-minus" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function approveMember(reqId) {
+            const idx = state.pendingMembers.findIndex(r => r.id === reqId);
+            if (idx === -1) return;
+            const [member] = state.pendingMembers.splice(idx, 1);
+            state.approvedMembers.unshift(member);
+            state.currentParentNickname = member.nickname;
+            syncSharedStateToCloud();
+            updateBadgesAndHeader();
+            renderMembersAdmin();
+            refreshIcons();
+            showToast(`Εγκρίθηκε η είσοδος για το nickname "${member.nickname}".`);
+        }
+
+        function rejectMember(reqId) {
+            state.pendingMembers = state.pendingMembers.filter(r => r.id !== reqId);
+            syncSharedStateToCloud();
+            updateBadgesAndHeader();
+            renderMembersAdmin();
+            refreshIcons();
+            showToast('Το αίτημα απορρίφθηκε.');
+        }
+
+        function removeApprovedMember(memberId) {
+            state.approvedMembers = state.approvedMembers.filter(m => m.id !== memberId);
+            syncSharedStateToCloud();
+            updateBadgesAndHeader();
+            renderMembersAdmin();
+            refreshIcons();
+            showToast('Το μέλος αφαιρέθηκε από την ομάδα.');
+        }
+
+        // --- 11. BRANDING & APPEARANCE ---
+        function renderBrandingPreviews() {
+            const titleInput = document.getElementById('input-academy-title');
+            if (titleInput) titleInput.value = state.academyTitle;
+
+            const s1 = document.getElementById('preview-crest-shamrock');
+            const s2 = document.getElementById('preview-crest-shield');
+            const s3 = document.getElementById('preview-crest-stars');
+            if (s1) s1.innerHTML = CREST_SVGS.shamrock;
+            if (s2) s2.innerHTML = CREST_SVGS.shield;
+            if (s3) s3.innerHTML = CREST_SVGS.stars;
+
+            ['shamrock', 'shield', 'stars'].forEach(k => {
+                const btn = document.getElementById(`crest-opt-${k}`);
+                if (!btn) return;
+                if (state.crestStyle === k) {
+                    btn.className = 'crest-opt-btn p-3 rounded-2xl border-2 border-emerald-600 bg-emerald-50 flex flex-col items-center gap-1.5 transition-all';
+                } else {
+                    btn.className = 'crest-opt-btn p-3 rounded-2xl border-2 border-slate-200 bg-white flex flex-col items-center gap-1.5 hover:border-emerald-300 transition-all';
+                }
+            });
+
+            ['pitch', 'stripes', 'stadium', 'clean'].forEach(bg => {
+                const btn = document.getElementById(`bg-opt-${bg}`);
+                if (!btn) return;
+                if (state.bgTheme === bg) {
+                    btn.className = 'bg-opt-btn p-3 rounded-2xl border-2 border-emerald-600 bg-emerald-50/60 text-left transition-all';
+                } else {
+                    btn.className = 'bg-opt-btn p-3 rounded-2xl border-2 border-slate-200 bg-white text-left hover:border-emerald-300 transition-all';
+                }
+            });
+        }
+
+        function updateAcademyTitle() {
+            const val = document.getElementById('input-academy-title').value.trim();
+            if (!val) return;
+            state.academyTitle = val;
+            syncSharedStateToCloud();
+            updateBadgesAndHeader();
+            refreshIcons();
+            showToast('Ο τίτλος της ακαδημίας ενημερώθηκε Live.');
+        }
+
+        function setCrestStyle(styleKey) {
+            state.crestStyle = styleKey;
+            syncSharedStateToCloud();
+            updateBadgesAndHeader();
+            renderBrandingPreviews();
+            refreshIcons();
+            showToast('Το έμβλημα ενημερώθηκε Live.');
+        }
+
+        function setBackgroundTheme(themeKey) {
+            state.bgTheme = themeKey;
+            state.customBgUrl = null;
+            syncSharedStateToCloud();
+            updateBadgesAndHeader();
+            renderBrandingPreviews();
+            refreshIcons();
+            showToast('Το φόντο ενημερώθηκε Live.');
+        }
+
+        function handleCustomBgUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                state.customBgUrl = ev.target.result;
+                syncSharedStateToCloud();
+                updateBadgesAndHeader();
+                refreshIcons();
+                showToast('Εφαρμόστηκε προσαρμοσμένη εικόνα φόντου.');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Expose handlers for inline onclick/onsubmit attributes
+        Object.assign(window, {
+            switchRole,
+            verifyAdminPin,
+            setAdminTab,
+            submitInviteRegistration,
+            togglePinnedItem,
+            cleanupExpiredPosts,
+            deletePost,
+            togglePostComments,
+            addCommentToPost,
+            deleteComment,
+            openNewPostModal,
+            selectSamplePhoto,
+            handlePostPhotoUpload,
+            clearNewPostPhoto,
+            createNewPost,
+            openNewPollModal,
+            createNewPoll,
+            deletePoll,
+            voteInPoll,
+            openEditPinnedModal,
+            savePinnedEdit,
+            openParentChatModal,
+            sendParentMessage,
+            sendAdminReply,
+            copyInviteCode,
+            approveMember,
+            rejectMember,
+            removeApprovedMember,
+            updateAcademyTitle,
+            setCrestStyle,
+            setBackgroundTheme,
+            handleCustomBgUpload,
+            closeModal
+        });
+
+        // --- 12. INITIALIZATION ---
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initCloudRealTime);
+        } else {
+            initCloudRealTime();
+        }
+    </script>
+</body>
+</html>
